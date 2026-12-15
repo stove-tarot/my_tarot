@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Tarot — 自分と向き合うタロット</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div>
+          <span class="brand-name">MY TAROT</span>
+          <span class="brand-sub">A JOURNEY WITHIN</span>
+        </div>
+      </div>
+      <button type="button" id="resetBtn" class="ghost-btn">最初から</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">YOUR PERSONAL TAROT READING</p>
+      <h1>心の声に、耳を澄ませて。</h1>
+      <p class="hero-lead">問いを心に浮かべ、直感で3枚のカードを選んでください。</p>
+
+      <div class="question-box">
+        <label for="question" class="question-label">今日の問い（任意）</label>
+        <input
+          type="text"
+          id="question"
+          class="question-input"
+          placeholder="例：今の仕事で大切にすべき姿勢は？ / この迷いをどう受け止めればいい？"
+          maxlength="120"
+        />
+      </div>
+    </section>
+
+    <section class="spread-stage" aria-labelledby="stageTitle">
+      <div class="stage-head">
+        <p class="spread-caption">3枚引き — 過去・現在・未来</p>
+        <p class="spread-en">THE THREE-CARD SPREAD</p>
+        <h2 id="stageTitle">カードをシャッフルしましょう</h2>
+        <p id="progress" class="progress-badge">0 / 3 枚</p>
+      </div>
+
+      <div class="slots-grid">
+        <div class="slot-column">
+          <div class="slot-meta">
+            <span class="slot-en">PAST</span>
+            <span class="slot-ja">過去</span>
+          </div>
+          <button type="button" class="card-slot" data-slot="0" disabled>
+            <span class="card-back">
+              <span class="card-back-inner">
+                <span class="back-star">✧</span>
+                <span class="back-center">✦</span>
+                <span class="back-star">✧</span>
+              </span>
+            </span>
+            <span class="revealed-card" hidden></span>
+          </button>
+          <p class="slot-desc">これまでの流れ</p>
+        </div>
+
+        <div class="slot-column">
+          <div class="slot-meta">
+            <span class="slot-en">PRESENT</span>
+            <span class="slot-ja">現在</span>
+          </div>
+          <button type="button" class="card-slot" data-slot="1" disabled>
+            <span class="card-back">
+              <span class="card-back-inner">
+                <span class="back-star">✧</span>
+                <span class="back-center">✦</span>
+                <span class="back-star">✧</span>
+              </span>
+            </span>
+            <span class="revealed-card" hidden></span>
+          </button>
+          <p class="slot-desc">今のあなた</p>
+        </div>
+
+        <div class="slot-column">
+          <div class="slot-meta">
+            <span class="slot-en">FUTURE</span>
+            <span class="slot-ja">未来</span>
+          </div>
+          <button type="button" class="card-slot" data-slot="2" disabled>
+            <span class="card-back">
+              <span class="card-back-inner">
+                <span class="back-star">✧</span>
+                <span class="back-center">✦</span>
+                <span class="back-star">✧</span>
+              </span>
+            </span>
+            <span class="revealed-card" hidden></span>
+          </button>
+          <p class="slot-desc">これからの可能性</p>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <button type="button" id="shuffleBtn" class="primary-btn">✧　カードをシャッフル</button>
+        <p id="instruction" class="instruction-text">シャッフルすると、カードを選べるようになります。</p>
+      </div>
+    </section>
+
+    <section id="result" class="reading-result" hidden>
+      <div class="result-head">
+        <p class="eyebrow">YOUR READING</p>
+        <h2>カードが紡ぐ、ひとつの物語</h2>
+        <p id="questionEcho" class="question-echo"></p>
+      </div>
+
+      <div id="cardMeanings" class="meanings-list"></div>
+
+      <div class="synthesis-grid">
+        <article class="synthesis-card">
+          <p class="synthesis-en">THE CONNECTION</p>
+          <h3>3枚のつながり</h3>
+          <p id="connectionText"></p>
+        </article>
+
+        <article class="synthesis-card accent-card">
+          <p class="synthesis-en">A STEP FORWARD</p>
+          <h3>今日の行動のヒント</h3>
+          <p id="actionText"></p>
+        </article>
+      </div>
+
+      <p class="disclaimer">
+        このリーディングは、自分を振り返るためのヒントです。未来を断定するものではありません。
+      </p>
+
+      <div class="result-actions">
+        <button type="button" id="againBtn" class="primary-btn">もう一度カードを引く</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>MY TAROT ✦ LISTEN TO YOUR INNER VOICE</p>
+    </div>
+  </footer>
+
+  <!-- 1. 各スートのカード定義データ -->
+  <script src="major_cards.js"></script>
+  <script src="wands_cards.js"></script>
+  <script src="cups_cards.js"></script>
+  <script src="swords_cards.js"></script>
+  <script src="pentacles_cards.js"></script>
+
+  <!-- 2. 全78枚統合・メタデータ自動付与 -->
+  <script src="tarot_deck.js"></script>
+
+  <!-- 3. アプリ本体ロジック -->
+  <script src="app.js"></script>
+</body>
+</html>
